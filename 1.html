@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Đề Khảo Sát THPT – Toán – Hải Phòng 2025-2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js"></script>
+<style>
+  :root {
+    --ink: #1a1410;
+    --paper: #faf7f2;
+    --cream: #f0ebe0;
+    --rule: #c8b89a;
+    --accent: #8b2e00;
+    --accent-light: #f5e8df;
+    --correct: #1a5c2e;
+    --correct-bg: #e8f5ed;
+    --selected: #6b3a00;
+    --selected-bg: #fdf0e6;
+    --muted: #7a6a58;
+    --border: #d4c4a8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Crimson Pro', Georgia, serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 17px;
+    line-height: 1.65;
+    min-height: 100vh;
+  }
+
+  /* Decorative top border */
+  body::before {
+    content: '';
+    display: block;
+    height: 5px;
+    background: repeating-linear-gradient(90deg, var(--accent) 0, var(--accent) 12px, var(--rule) 12px, var(--rule) 14px);
+  }
+
+  .page-wrap {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 0 24px 60px;
+  }
+
+  /* ─── HEADER ─── */
+  .exam-header {
+    border-bottom: 2.5px double var(--rule);
+    padding: 32px 0 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .header-left { text-align: center; }
+  .header-right { text-align: center; }
+
+  .institution {
+    font-size: 13px;
+    font-family: 'Space Mono', monospace;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  .institution strong {
+    display: block;
+    font-size: 15px;
+    color: var(--ink);
+    letter-spacing: .04em;
+  }
+
+  .official-badge {
+    display: inline-block;
+    border: 2px solid var(--ink);
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    padding: 3px 10px;
+    margin-top: 6px;
+    text-transform: uppercase;
+  }
+
+  .exam-title {
+    font-size: 15px;
+    font-family: 'Space Mono', monospace;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .exam-title strong {
+    display: block;
+    font-size: 22px;
+    font-family: 'Crimson Pro', serif;
+    color: var(--accent);
+    font-weight: 700;
+    letter-spacing: 0;
+    text-transform: none;
+    margin-top: 4px;
+  }
+
+  .exam-title .year {
+    font-size: 14px;
+    color: var(--ink);
+    margin-top: 2px;
+    font-weight: 400;
+  }
+
+  .time-note {
+    font-style: italic;
+    font-size: 14px;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  .ma-de {
+    display: inline-block;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    padding: 4px 12px;
+    letter-spacing: .08em;
+    margin-top: 6px;
+  }
+
+  /* ─── PART HEADING ─── */
+  .part-heading {
+    margin: 32px 0 0;
+    padding: 12px 18px;
+    background: var(--cream);
+    border-left: 4px solid var(--accent);
+    font-size: 15px;
+    font-family: 'Space Mono', monospace;
+    font-weight: 700;
+    letter-spacing: .02em;
+  }
+
+  .part-note {
+    font-size: 14px;
+    color: var(--muted);
+    font-style: italic;
+    margin: 8px 0 20px;
+    font-family: 'Crimson Pro', serif;
+    font-weight: 400;
+    letter-spacing: 0;
+    padding-left: 2px;
+  }
+
+  /* ─── QUESTION CARD ─── */
+  .question-card {
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    margin-bottom: 20px;
+    background: #fff;
+    overflow: hidden;
+    transition: box-shadow .2s;
+  }
+
+  .question-card:hover { box-shadow: 0 2px 12px rgba(0,0,0,.07); }
+
+  .question-header {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 14px 18px 10px;
+    border-bottom: 1px solid var(--border);
+    background: var(--cream);
+  }
+
+  .q-number {
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-light);
+    border: 1px solid var(--accent);
+    padding: 2px 8px;
+    border-radius: 2px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .q-text {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  /* Table inside question */
+  .q-table-wrap {
+    padding: 8px 18px 0;
+    overflow-x: auto;
+  }
+
+  .q-table {
+    border-collapse: collapse;
+    font-size: 14.5px;
+    width: 100%;
+    margin-bottom: 4px;
+  }
+
+  .q-table th, .q-table td {
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    text-align: center;
+  }
+
+  .q-table th {
+    background: var(--cream);
+    font-weight: 600;
+    font-size: 13px;
+    font-family: 'Space Mono', monospace;
+    letter-spacing: .02em;
+  }
+
+  .q-sub {
+    padding: 8px 18px 4px;
+    font-size: 15px;
+    font-style: italic;
+    color: var(--muted);
+  }
+
+  /* Variation table for câu 4 */
+  .btbt-wrap {
+    padding: 8px 18px 0;
+    overflow-x: auto;
+  }
+
+  .btbt {
+    border-collapse: collapse;
+    font-size: 14.5px;
+    font-family: 'Space Mono', monospace;
+  }
+
+  .btbt td {
+    border: 1px solid var(--border);
+    padding: 5px 14px;
+    text-align: center;
+  }
+
+  .btbt .row-header {
+    background: var(--cream);
+    font-weight: 700;
+    font-size: 13px;
+  }
+
+  /* ─── OPTIONS ─── */
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    padding: 10px 10px 14px;
+  }
+
+  @media (max-width: 560px) {
+    .options-grid { grid-template-columns: 1fr; }
+  }
+
+  .option-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    cursor: pointer;
+    border-radius: 3px;
+    transition: background .15s;
+    user-select: none;
+    font-size: 15.5px;
+  }
+
+  .option-label:hover { background: var(--accent-light); }
+
+  .option-label input[type="radio"] { display: none; }
+
+  .option-key {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 2px solid var(--rule);
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+    transition: background .15s, border-color .15s, color .15s;
+    color: var(--muted);
+  }
+
+  /* Selected state */
+  .option-label.selected .option-key {
+    background: var(--selected);
+    border-color: var(--selected);
+    color: #fff;
+  }
+
+  .option-label.selected {
+    background: var(--selected-bg);
+  }
+
+  /* ─── SUBMIT + RESULTS ─── */
+  .actions {
+    text-align: center;
+    margin: 32px 0 24px;
+  }
+
+  .btn-submit {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 14px 48px;
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: background .2s, transform .1s;
+  }
+
+  .btn-submit:hover { background: #6b2200; transform: translateY(-1px); }
+  .btn-submit:active { transform: translateY(0); }
+  .btn-submit:disabled { background: var(--muted); cursor: not-allowed; transform: none; }
+
+  /* ─── RESULTS PANEL ─── */
+  #results-panel {
+    display: none;
+    margin-top: 8px;
+    animation: fadeIn .4s ease;
+  }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  .results-summary {
+    background: var(--cream);
+    border: 2px solid var(--rule);
+    padding: 22px 28px;
+    text-align: center;
+    margin-bottom: 28px;
+  }
+
+  .results-summary h2 {
+    font-size: 22px;
+    font-family: 'Space Mono', monospace;
+    letter-spacing: .04em;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+
+  .results-summary p {
+    font-size: 17px;
+    color: var(--muted);
+  }
+
+  .results-summary .score-big {
+    font-size: 52px;
+    font-family: 'Space Mono', monospace;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.1;
+    margin: 8px 0 4px;
+  }
+
+  /* Per-question result row */
+  .q-result {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 18px;
+    border-top: 1px solid var(--border);
+    font-size: 14.5px;
+  }
+
+  .q-result:first-child { border-top: none; }
+
+  .q-result .q-num-badge {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  .q-result.answered .q-num-badge {
+    background: var(--selected-bg);
+    color: var(--selected);
+    border: 1px solid var(--selected);
+  }
+
+  .q-result.unanswered .q-num-badge {
+    background: #f3f3f3;
+    color: var(--muted);
+    border: 1px solid var(--border);
+  }
+
+  .q-result .chosen {
+    font-weight: 600;
+  }
+
+  .q-result.unanswered .chosen {
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  /* Highlight chosen option in card after submit */
+  .submitted .option-label.selected {
+    background: var(--selected-bg);
+    pointer-events: none;
+  }
+
+  .submitted .option-label {
+    pointer-events: none;
+  }
+
+  /* ─── FOOTER ─── */
+  .page-footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 40px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--muted);
+    font-family: 'Space Mono', monospace;
+  }
+</style>
+</head>
+<body>
+<div class="page-wrap">
+
+  <!-- ═══ HEADER ═══ -->
+  <header class="exam-header">
+    <div class="header-left">
+      <div class="institution">
+        Sở Giáo Dục và Đào Tạo
+        <strong>Hải Phòng</strong>
+      </div>
+      <div class="official-badge">Đề Chính Thức</div>
+      <div style="font-size:13px;color:var(--muted);margin-top:6px;font-style:italic;">(Đề thi có 04 trang)</div>
+    </div>
+    <div class="header-right">
+      <div class="exam-title">
+        Đề Khảo Sát Kỳ Thi Tốt Nghiệp THPT
+        <span class="year">Năm học 2025-2026</span>
+        <strong>Môn: TOÁN</strong>
+      </div>
+      <div class="time-note">Thời gian làm bài: 90 phút (không tính thời gian phát đề)</div>
+      <div class="ma-de">Mã đề 0101</div>
+    </div>
+  </header>
+
+  <!-- ═══ PART I ═══ -->
+  <div class="part-heading">Phần I. Câu trắc nghiệm nhiều phương án lựa chọn (3,0 điểm)</div>
+  <div class="part-note">(Thí sinh trả lời từ câu 1 đến câu 12. Mỗi câu hỏi thí sinh chỉ chọn một phương án.)</div>
+
+  <form id="quiz-form">
+
+    <!-- ─── Câu 1 ─── -->
+    <div class="question-card" id="card-1">
+      <div class="question-header">
+        <span class="q-number">Câu 1</span>
+        <span class="q-text">Trong không gian với hệ trục tọa độ \(Oxyz\), cho các điểm \(A(2;2;3)\), \(B(2;-2;-1)\). Toạ độ của điểm \(M\) thoả mãn hệ thức \(\overrightarrow{MA}+3\overrightarrow{MB}=\vec{0}\) là</span>
+      </div>
+      <div class="options-grid">
+        <label class="option-label"><input type="radio" name="q1" value="A"><span class="option-key">A</span> \((2;-1;1)\)</label>
+        <label class="option-label"><input type="radio" name="q1" value="B"><span class="option-key">B</span> \((2;-1;0)\)</label>
+        <label class="option-label"><input type="radio" name="q1" value="C"><span class="option-key">C</span> \((-2;-1;0)\)</label>
+        <label class="option-label"><input type="radio" name="q1" value="D"><span class="option-key">D</span> \((2;1;0)\)</label>
+      </div>
+    </div>
+
+    <!-- ─── Câu 2 ─── -->
+    <div class="question-card" id="card-2">
+      <div class="question-header">
+        <span class="q-number">Câu 2</span>
+        <span class="q-text">Cho số thực \(a>0\). Biểu thức \(\log(1000a)\) bằng biểu thức nào dưới đây?</span>
+      </div>
+      <div class="options-grid">
+        <label class="option-label"><input type="radio" name="q2" value="A"><span class="option-key">A</span> \(1000+\log a\)</label>
+        <label class="option-label"><input type="radio" name="q2" value="B"><span class="option-key">B</span> \(3+\log a\)</label>
+        <label class="option-label"><input type="radio" name="q2" value="C"><span class="option-key">C</span> \(3\log a\)</label>
+        <label class="option-label"><input type="radio" name="q2" value="D"><span class="option-key">D</span> \(1000\log a\)</label>
+      </div>
+    </div>
+
+    <!-- ─── Câu 3 ─── -->
+    <div class="question-card" id="card-3">
+      <div class="question-header">
+        <span class="q-number">Câu 3</span>
+        <span class="q-text">Một cửa hàng quần áo khảo sát một số khách hàng xem họ dự định mua quần áo cho trẻ em với mức giá nào <em>(đơn vị: nghìn đồng)</em>. Kết quả khảo sát được ghi lại ở bảng sau:</span>
+      </div>
+      <div class="q-table-wrap">
+        <table class="q-table">
+          <tr>
+            <th>Mức giá</th>
+            <th>[60;90)</th><th>[90;120)</th><th>[120;150)</th><th>[150;180)</th>
+            <th>[180;210)</th><th>[210;240)</th><th>[240;270)</th><th>[270;300]</th>
+          </tr>
+          <tr>
+            <td><strong>Số khách hàng</strong></td>
+            <td>20</td><td>65</td><td>40</td><td>25</td>
+            <td>12</td><td>10</td><td>8</td><td>5</td>
+          </tr>
+        </table>
+      </div>
+      <div class="q-sub">Khoảng \([a;b)\), \((a,b\in\mathbb{R})\) chứa tứ phân vị thứ nhất của mẫu số liệu ghép nhóm trên. Tính tổng \(S=a+b\) được kết quả là</div>
+      <div class="options-grid">
+        <label class="option-label"><input type="radio" name="q3" value="A"><span class="option-key">A</span> \(120\)</label>
+        <label class="option-label"><input type="radio" name="q3" value="B"><span class="option-key">B</span> \(90\)</label>
+        <label class="option-label"><input type="radio" name="q3" value="C"><span class="option-key">C</span> \(150\)</label>
+        <label class="option-label"><input type="radio" name="q3" value="D"><span class="option-key">D</span> \(210\)</label>
+      </div>
+    </div>
+
+    <!-- ─── Câu 4 ─── -->
+    <div class="question-card" id="card-4">
+      <div class="question-header">
+        <span class="q-number">Câu 4</span>
+        <span class="q-text">Cho hàm số \(f(x)\) có bảng biến thiên như sau:</span>
+      </div>
+      <div class="btbt-wrap" style="padding:10px 18px 4px;">
+        <img src="data:image/png;base64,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" alt="Bảng biến thiên" style="max-width:100%;height:auto;display:block;">
+      </div>
+      <div class="q-sub">Giá trị cực đại của hàm số đã cho bằng</div>
+      <div class="options-grid">
+        <label class="option-label"><input type="radio" name="q4" value="A"><span class="option-key">A</span> \(3\)</label>
+        <label class="option-label"><input type="radio" name="q4" value="B"><span class="option-key">B</span> \(-2\)</label>
+        <label class="option-label"><input type="radio" name="q4" value="C"><span class="option-key">C</span> \(-1\)</label>
+        <label class="option-label"><input type="radio" name="q4" value="D"><span class="option-key">D</span> \(2\)</label>
+      </div>
+    </div>
+
+    <!-- ─── Câu 5 ─── -->
+    <div class="question-card" id="card-5">
+      <div class="question-header">
+        <span class="q-number">Câu 5</span>
+        <span class="q-text">Cho tứ diện \(ABCD\) có \(M, N\) lần lượt là trung điểm của \(AB, AC\). Mặt phẳng nào sau đây song song với đường thẳng \(MN\)?</span>
+      </div>
+      <div class="options-grid">
+        <label class="option-label"><input type="radio" name="q5" value="A"><span class="option-key">A</span> \((BCD)\)</label>
+        <label class="option-label"><input type="radio" name="q5" value="B"><span class="option-key">B</span> \((ABC)\)</label>
+        <label class="option-label"><input type="radio" name="q5" value="C"><span class="option-key">C</span> \((ABD)\)</label>
+        <label class="option-label"><input type="radio" name="q5" value="D"><span class="option-key">D</span> \((ACD)\)</label>
+      </div>
+    </div>
+
+    <!-- ─── Câu 6 ─── -->
+    <div class="question-card" id="card-6">
+      <div class="question-header">
+        <span class="q-number">Câu 6</span>
+        <span class="q-text">Nếu cấp số cộng \((u_n)\) có số hạng thứ \(n\) là \(u_n=3+5n\) thì công sai \(d\) bằng</span>
+      </div>
+      <div class="options-grid">
+        <label class="option-label"><input type="radio" name="q6" value="A"><span class="option-key">A</span> \(5\)</label>
+        <label class="option-label"><input type="radio" name="q6" value="B"><span class="option-key">B</span> \(-2\)</label>
+        <label class="option-label"><input type="radio" name="q6" value="C"><span class="option-key">C</span> \(8\)</label>
+        <label class="option-label"><input type="radio" name="q6" value="D"><span class="option-key">D</span> \(3\)</label>
+      </div>
+    </div>
+
+    <!-- ─── Câu 7 ─── -->
+    <div class="question-card" id="card-7">
+      <div class="question-header">
+        <span class="q-number">Câu 7</span>
+        <span class="q-text">Trong không gian \(Oxyz\), cho hai điểm \(A(1;2;3)\) và \(B(2;-1;1)\). Phương trình của mặt phẳng đi qua điểm \(A\) và vuông góc với \(AB\) là</span>
+      </div>
+      <div class="options-grid">
+        <label class="option-label"><input type="radio" name="q7" value="A"><span class="option-key">A</span> \(x-3y-2z+13=0\)</label>
+        <label class="option-label"><input type="radio" name="q7" value="B"><span class="option-key">B</span> \(x+3y-2z+1=0\)</label>
+        <label class="option-label"><input type="radio" name="q7" value="C"><span class="option-key">C</span> \(x-3y-2z+11=0\)</label>
+        <label class="option-label"><input type="radio" name="q7" value="D"><span class="option-key">D</span> \(x-3y+2z-1=0\)</label>
+      </div>
+    </div>
+
+    <!-- ─── Câu 8 ─── -->
+    <div class="question-card" id="card-8">
+      <div class="question-header">
+        <span class="q-number">Câu 8</span>
+        <span class="q-text">Tập nghiệm của phương trình \(\cos x=0\) là</span>
+      </div>
+      <div class="options-grid">
+        <label class="option-label"><input type="radio" name="q8" value="A"><span class="option-key">A</span> \(S=\left\{\dfrac{\pi}{2}+k\pi,\,k\in\mathbb{Z}\right\}\)</label>
+        <label class="option-label"><input type="radio" name="q8" value="B"><span class="option-key">B</span> \(S=\{k2\pi,\,k\in\mathbb{Z}\}\)</label>
+        <label class="option-label"><input type="radio" name="q8" value="C"><span class="option-key">C</span> \(S=\left\{\dfrac{\pi}{4}+k2\pi,\,k\in\mathbb{Z}\right\}\)</label>
+        <label class="option-label"><input type="radio" name="q8" value="D"><span class="option-key">D</span> \(S=\{\pi+k2\pi,\,k\in\mathbb{Z}\}\)</label>
+      </div>
+    </div>
+
+    <!-- ─── ACTIONS ─── -->
+    <div class="actions">
+      <button type="button" class="btn-submit" id="submit-btn" onclick="submitQuiz()">
+        Nộp bài &amp; Xem kết quả
+      </button>
+    </div>
+
+  </form>
+
+  <!-- ═══ RESULTS ═══ -->
+  <div id="results-panel">
+    <div class="results-summary">
+      <h2>KẾT QUẢ BÀI LÀM</h2>
+      <div class="score-big" id="score-display">—</div>
+      <p id="score-text"></p>
+    </div>
+
+    <div style="background:#fff;border:1px solid var(--border);border-radius:2px;padding:8px 0 12px;margin-bottom:32px;">
+      <div style="padding:10px 18px 6px;font-family:'Space Mono',monospace;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--muted);text-transform:uppercase;border-bottom:1px solid var(--border);">
+        Tổng hợp đáp án đã chọn
+      </div>
+      <div id="results-list"></div>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn-submit" onclick="resetQuiz()" style="background:var(--muted);">
+        Làm lại từ đầu
+      </button>
+    </div>
+  </div>
+
+  <footer class="page-footer">
+    <span>Mã đề 0101</span>
+    <span>Trang 1/4</span>
+  </footer>
+
+</div><!-- /page-wrap -->
+
+<script>
+  const QUESTIONS = [
+    { id: 1, name: 'q1', label: 'Câu 1' },
+    { id: 2, name: 'q2', label: 'Câu 2' },
+    { id: 3, name: 'q3', label: 'Câu 3' },
+    { id: 4, name: 'q4', label: 'Câu 4' },
+    { id: 5, name: 'q5', label: 'Câu 5' },
+    { id: 6, name: 'q6', label: 'Câu 6' },
+    { id: 7, name: 'q7', label: 'Câu 7' },
+    { id: 8, name: 'q8', label: 'Câu 8' },
+  ];
+
+  // Visual selection highlight
+  document.querySelectorAll('.option-label').forEach(label => {
+    label.addEventListener('click', function() {
+      const radio = this.querySelector('input[type="radio"]');
+      const name = radio.name;
+      // Clear siblings
+      document.querySelectorAll(`input[name="${name}"]`).forEach(r => {
+        r.closest('.option-label').classList.remove('selected');
+      });
+      radio.checked = true;
+      this.classList.add('selected');
+    });
+  });
+
+  function submitQuiz() {
+    const answered = [];
+    const unanswered = [];
+
+    QUESTIONS.forEach(q => {
+      const chosen = document.querySelector(`input[name="${q.name}"]:checked`);
+      if (chosen) {
+        answered.push({ ...q, chosen: chosen.value });
+      } else {
+        unanswered.push(q);
+      }
+    });
+
+    // Lock form
+    document.querySelectorAll('.question-card').forEach(c => c.classList.add('submitted'));
+    document.getElementById('submit-btn').disabled = true;
+
+    // Score display
+    const total = QUESTIONS.length;
+    const answeredCount = answered.length;
+
+    document.getElementById('score-display').textContent = `${answeredCount} / ${total}`;
+    document.getElementById('score-text').textContent =
+      answeredCount === total
+        ? 'Bạn đã trả lời tất cả các câu hỏi.'
+        : `Bạn đã trả lời ${answeredCount} câu, còn ${total - answeredCount} câu chưa chọn đáp án.`;
+
+    // Build results list
+    const listEl = document.getElementById('results-list');
+    listEl.innerHTML = '';
+
+    QUESTIONS.forEach(q => {
+      const a = answered.find(x => x.id === q.id);
+      const row = document.createElement('div');
+      row.className = 'q-result ' + (a ? 'answered' : 'unanswered');
+      row.innerHTML = `
+        <span class="q-num-badge">${q.label}</span>
+        <span class="chosen">${a ? `Đã chọn: <strong>${a.chosen}</strong>` : 'Chưa chọn'}</span>
+      `;
+      listEl.appendChild(row);
+    });
+
+    // Show panel
+    const panel = document.getElementById('results-panel');
+    panel.style.display = 'block';
+    panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function resetQuiz() {
+    document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+    document.querySelectorAll('.option-label').forEach(l => l.classList.remove('selected'));
+    document.querySelectorAll('.question-card').forEach(c => c.classList.remove('submitted'));
+    document.getElementById('submit-btn').disabled = false;
+    document.getElementById('results-panel').style.display = 'none';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>
